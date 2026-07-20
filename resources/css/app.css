@@ -1,0 +1,144 @@
+/* Import Inter from Google Fonts — must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-feature-settings: "cv01", "ss03";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-app-bg text-text-primary font-sans;
+        font-size: 15px;
+        line-height: 1.5;
+        font-weight: 400;
+    }
+
+    h1 {
+        @apply text-text-primary;
+        font-size: 32px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+    }
+    h2 {
+        @apply text-text-primary;
+        font-size: 24px;
+        font-weight: 400;
+    }
+    h3 {
+        @apply text-text-primary;
+        font-size: 20px;
+        font-weight: 590;
+    }
+
+    /* Form resets for dark theme */
+    input, textarea {
+        @apply bg-transparent text-text-primary;
+    }
+
+    /* Force dark background on native select dropdown */
+    select {
+        background-color: #191A1B;
+        color: #F7F8F8;
+        border-color: rgba(255,255,255,0.08);
+        color-scheme: dark;
+    }
+    select option {
+        background-color: #191A1B;
+        color: #F7F8F8;
+    }
+    select option:hover,
+    select option:focus,
+    select option:checked {
+        background-color: #28282C;
+        color: #F7F8F8;
+    }
+
+    /* Apply dark color-scheme globally so browser renders
+       scrollbars, form controls, and popups in dark mode */
+    :root {
+        color-scheme: dark;
+    }
+}
+
+@layer components {
+    /* Primary button */
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-4 py-2 text-sm text-white font-medium rounded-sm transition-colors duration-150;
+        background-color: #5E6AD2;
+        font-weight: 510;
+    }
+    .btn-primary:hover {
+        background-color: #828FFF;
+    }
+    .btn-primary:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
+
+    /* Secondary button */
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-4 py-2 text-sm text-text-secondary font-medium rounded-sm transition-colors duration-150;
+        background-color: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        font-weight: 510;
+    }
+    .btn-secondary:hover {
+        @apply text-text-primary;
+        background-color: rgba(255,255,255,0.06);
+    }
+
+    /* Danger button */
+    .btn-danger {
+        @apply inline-flex items-center justify-center px-4 py-2 text-sm text-white font-medium rounded-sm transition-colors duration-150;
+        background-color: #DE350B;
+        font-weight: 510;
+    }
+    .btn-danger:hover {
+        background-color: #BF2600;
+    }
+
+    /* Card / Surface */
+    .card {
+        @apply bg-surface rounded-md;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Input field */
+    .form-input-dark {
+        @apply w-full rounded-sm text-text-primary text-sm transition-colors duration-150;
+        background-color: #191A1B;
+        border: 1px solid rgba(255,255,255,0.08);
+        padding: 8px 12px;
+        color-scheme: dark;
+    }
+    .form-input-dark:focus {
+        outline: none;
+        border-color: #7170FF;
+        box-shadow: 0 0 0 2px rgba(113, 112, 255, 0.15);
+    }
+    .form-input-dark::placeholder {
+        color: #8A8F98;
+    }
+    /* Ensure select elements inside form-input-dark stay dark */
+    select.form-input-dark option {
+        background-color: #191A1B;
+        color: #F7F8F8;
+    }
+
+    /* Nav link */
+    .nav-link {
+        @apply text-text-secondary text-sm transition-colors duration-150;
+        font-weight: 510;
+    }
+    .nav-link:hover, .nav-link.active {
+        @apply text-text-primary;
+    }
+    .nav-link.active {
+        color: #828FFF;
+    }
+}
